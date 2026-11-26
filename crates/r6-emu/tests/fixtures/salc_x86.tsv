@@ -1,0 +1,24 @@
+# L4 端到端夹具：SALC (undocumented D6): AL = CF ? FFh : 00h; used by packers for branchless all-ones/all-zeros
+# 生成时间 2026-11-20
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（13 条）
+# 00000000: 6A 04              push        4
+# 00000002: 68 00 10 00 00     push        1000h
+# 00000007: 6A 02              push        2
+# 00000009: 6A 00              push        0
+# 0000000B: FF 15 00 21 40 00  call        dword ptr ds:[00402100h]
+# 00000011: 8B F8              mov         edi,eax
+# 00000013: F9                 stc
+# 00000014: D6
+# 00000015: 88 07              mov         byte ptr [edi],al
+# 00000017: F8                 clc
+# 00000018: D6
+# 00000019: 88 47 01           mov         byte ptr [edi+1],al
+# 0000001C: C3                 ret
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	29
+api_names	VirtualAlloc,VirtualProtect
+plain_hex	ff00
+plain_sha256	ea5dbf9596d187e9500f23e9a680109475341cf4e81f7e043f7d97152c10772f
+file_len	2496

@@ -1,0 +1,20 @@
+[package]
+name = "r6-ml"
+description = "Ring6 本地机器学习层（L3）：版本化特征向量、整数推理引擎、可解释 Top-K、模型文件的敌意输入面"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_ml"
+path = "src/lib.rs"
+
+[dependencies]
+r6-types.workspace = true
+r6-pe.workspace = true
+r6-hash.workspace = true
+# 融合布局 `r6-vecdyn` 的动态段来自 L4 仿真执行事实。
+# 无环：`r6-emu` 只依赖 r6-types / r6-hash / r6-pe，不依赖 r6-ml。
+r6-emu.workspace = true

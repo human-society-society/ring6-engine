@@ -1,0 +1,45 @@
+From: Alice <alice@example.invalid>
+To: Bob <bob@example.invalid>
+Subject: mixed with nested zip
+Date: Thu, 01 Jan 2026 00:00:00 +0000
+Message-ID: <fixture@ring6.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="R6-MIXED-BOUNDARY"
+
+--R6-MIXED-BOUNDARY
+Content-Type: multipart/alternative; boundary="R6-ALT-BOUNDARY"
+
+--R6-ALT-BOUNDARY
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+R6EML-BODY-MIXED
+
+--R6-ALT-BOUNDARY
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><script>var marker='R6EML-HTML-MARKER';</script></body></html>
+
+--R6-ALT-BOUNDARY--
+
+--R6-MIXED-BOUNDARY
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="payload.bin"
+MIME-Version: 1.0
+
+UjZFTUwtQVRUQUNILU1JWEVECg==
+
+--R6-MIXED-BOUNDARY
+Content-Type: application/zip
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="inner.zip"
+MIME-Version: 1.0
+
+UEsDBBQAAAAAAAAAIQDXxg4XFwAAABcAAAAJAAAAaW5uZXIudHh0UjZFTUwtSU5ORVItWklQLU1B
+UktFUgpQSwECFAAUAAAAAAAAACEA18YOFxcAAAAXAAAACQAAAAAAAAAAAAAAgAEAAAAAaW5uZXIu
+dHh0UEsFBgAAAAABAAEANwAAAD4AAAAAAA==
+
+--R6-MIXED-BOUNDARY--

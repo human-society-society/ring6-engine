@@ -1,0 +1,57 @@
+{
+ "store.zip": [
+  {
+   "name": "a.txt",
+   "size": 5,
+   "csize": 5,
+   "method": 0,
+   "crc": 3504355690
+  },
+  {
+   "name": "dir/b.bin",
+   "size": 256,
+   "csize": 256,
+   "method": 0,
+   "crc": 688229491
+  },
+  {
+   "name": "evil.cmd",
+   "size": 68,
+   "csize": 68,
+   "method": 0,
+   "crc": 3397891009
+  }
+ ],
+ "nested.zip": [
+  {
+   "name": "outer.txt",
+   "size": 5,
+   "csize": 5,
+   "method": 0,
+   "crc": 1960314961
+  },
+  {
+   "name": "inner.zip",
+   "size": 250,
+   "csize": 250,
+   "method": 0,
+   "crc": 3802329216
+  }
+ ],
+ "inner.zip": [
+  {
+   "name": "readme.txt",
+   "size": 112,
+   "csize": 19,
+   "method": 8,
+   "crc": 3878342314
+  },
+  {
+   "name": "bin/evil.exe",
+   "size": 264,
+   "csize": 13,
+   "method": 8,
+   "crc": 2969856683
+  }
+ ]
+}

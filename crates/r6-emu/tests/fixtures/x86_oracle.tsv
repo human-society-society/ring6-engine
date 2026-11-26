@@ -1,0 +1,232 @@
+# 生成时间 2026-11-20
+# L4 解码器对账夹具：由 tools/emu_oracle.py 生成
+# 编码=微软 MASM，反汇编=微软 dumpbin，第二意见=Capstone(BSD-3)
+# 列：mode<TAB>序号<TAB>字节(空格分隔)<TAB>dumpbin助记符<TAB>capstone助记符<TAB>capstone吃掉的字节数<TAB>期望
+# 期望：decode=解码器必须解出且长度等于字节数；unsupported=必须停在 Unsupported
+# 这是活体工具的输出快照，日期见下；Windows servicing 不影响它，但升级 MSVC 后应重跑
+x86	0	03 c3	add	not-run	-1	decode
+x86	1	03 d8	add	not-run	-1	decode
+x86	2	83 c0 05	add	not-run	-1	decode
+x86	3	83 c0 ff	add	not-run	-1	decode
+x86	4	0b c1	or	not-run	-1	decode
+x86	5	23 c2	and	not-run	-1	decode
+x86	6	83 ec 20	sub	not-run	-1	decode
+x86	7	33 c0	xor	not-run	-1	decode
+x86	8	83 fe 10	cmp	not-run	-1	decode
+x86	9	02 c3	add	not-run	-1	decode
+x86	10	b1 ff	mov	not-run	-1	decode
+x86	11	3c 05	cmp	not-run	-1	decode
+x86	12	84 c0	test	not-run	-1	decode
+x86	13	1b c3	sbb	not-run	-1	decode
+x86	14	13 c3	adc	not-run	-1	decode
+x86	15	8b c3	mov	not-run	-1	decode
+x86	16	8b d8	mov	not-run	-1	decode
+x86	17	b8 78 56 34 12	mov	not-run	-1	decode
+x86	18	88 18	mov	not-run	-1	decode
+x86	19	89 58 04	mov	not-run	-1	decode
+x86	20	8a 56 08	mov	not-run	-1	decode
+x86	21	a0 34 12 00 00	mov	not-run	-1	decode
+x86	22	66 89 4d fe	mov	not-run	-1	decode
+x86	23	8d 04 8b	lea	not-run	-1	decode
+x86	24	8d 54 88 10	lea	not-run	-1	decode
+x86	25	8d 75 f8	lea	not-run	-1	decode
+x86	26	8b 04 c5 00 00 00 00	mov	not-run	-1	decode
+x86	27	8d 41 01	lea	not-run	-1	decode
+x86	28	8b 44 7c 04	mov	not-run	-1	decode
+x86	29	0f b6 77 08	movzx	not-run	-1	decode
+x86	30	0f b7 07	movzx	not-run	-1	decode
+x86	31	0f be 77 08	movsx	not-run	-1	decode
+x86	32	0f bf 07	movsx	not-run	-1	decode
+x86	33	55	push	not-run	-1	decode
+x86	34	5d	pop	not-run	-1	decode
+x86	35	50	push	not-run	-1	decode
+x86	36	6a 08	push	not-run	-1	decode
+x86	37	6a ff	push	not-run	-1	decode
+x86	38	60	pushad	not-run	-1	decode
+x86	39	61	popad	not-run	-1	decode
+x86	40	9c	pushfd	not-run	-1	decode
+x86	41	9d	popfd	not-run	-1	decode
+x86	42	40	inc	not-run	-1	decode
+x86	43	48	dec	not-run	-1	decode
+x86	44	43	inc	not-run	-1	decode
+x86	45	fe 00	inc	not-run	-1	decode
+x86	46	ff 43 04	inc	not-run	-1	decode
+x86	47	fe 0e	dec	not-run	-1	decode
+x86	48	83 c0 ff	add	not-run	-1	decode
+x86	49	f7 d8	neg	not-run	-1	decode
+x86	50	f7 d0	not	not-run	-1	decode
+x86	51	f6 18	neg	not-run	-1	decode
+x86	52	f7 e1	mul	not-run	-1	decode
+x86	53	f7 e9	imul	not-run	-1	decode
+x86	54	f7 f1	div	not-run	-1	decode
+x86	55	f7 f9	idiv	not-run	-1	decode
+x86	56	f7 fb	idiv	not-run	-1	decode
+x86	57	0f af c1	imul	not-run	-1	decode
+x86	58	6b c1 10	imul	not-run	-1	decode
+x86	59	6b 42 04 02	imul	not-run	-1	decode
+x86	60	d1 e0	shl	not-run	-1	decode
+x86	61	d1 e8	shr	not-run	-1	decode
+x86	62	d1 f8	sar	not-run	-1	decode
+x86	63	d1 c0	rol	not-run	-1	decode
+x86	64	d1 c8	ror	not-run	-1	decode
+x86	65	d1 d0	rcl	not-run	-1	decode
+x86	66	d1 d8	rcr	not-run	-1	decode
+x86	67	d3 e0	shl	not-run	-1	decode
+x86	68	d3 e8	shr	not-run	-1	decode
+x86	69	d3 f8	sar	not-run	-1	decode
+x86	70	d3 c0	rol	not-run	-1	decode
+x86	71	d3 c8	ror	not-run	-1	decode
+x86	72	c1 e0 05	shl	not-run	-1	decode
+x86	73	c0 3f 03	sar	not-run	-1	decode
+x86	74	c1 45 08 07	rol	not-run	-1	decode
+x86	75	0f a4 d8 04	shld	not-run	-1	decode
+x86	76	0f ac d8 04	shrd	not-run	-1	decode
+x86	77	0f a5 d8	shld	not-run	-1	decode
+x86	78	0f ad d8	shrd	not-run	-1	decode
+x86	79	eb 37	jmp	not-run	-1	decode
+x86	80	e9 32 00 00 00	jmp	not-run	-1	decode
+x86	81	e8 2d 00 00 00	call	not-run	-1	decode
+x86	82	ff 10	call	not-run	-1	decode
+x86	83	ff 15 34 12 00 00	call	not-run	-1	decode
+x86	84	ff 60 04	jmp	not-run	-1	decode
+x86	85	ff 25 34 12 00 00	jmp	not-run	-1	decode
+x86	86	74 1a	je	not-run	-1	decode
+x86	87	75 18	jne	not-run	-1	decode
+x86	88	77 16	ja	not-run	-1	decode
+x86	89	76 14	jbe	not-run	-1	decode
+x86	90	78 12	js	not-run	-1	decode
+x86	91	79 10	jns	not-run	-1	decode
+x86	92	7c 0e	jl	not-run	-1	decode
+x86	93	7d 0c	jge	not-run	-1	decode
+x86	94	0f 44 c3	cmove	not-run	-1	decode
+x86	95	0f 45 01	cmovne	not-run	-1	decode
+x86	96	0f 94 c0	sete	not-run	-1	decode
+x86	97	0f 9f 07	setg	not-run	-1	decode
+x86	98	c3	ret	not-run	-1	decode
+x86	99	c2 08 00	ret	not-run	-1	decode
+x86	100	c9	leave	not-run	-1	decode
+x86	101	90	nop	not-run	-1	decode
+x86	102	e2 f8	loop	not-run	-1	decode
+x86	103	e1 f6	loope	not-run	-1	decode
+x86	104	e0 f4	loopne	not-run	-1	decode
+x86	105	a4	movs	not-run	-1	decode
+x86	106	a5	movs	not-run	-1	decode
+x86	107	f3 a4	rep movs	not-run	-1	decode
+x86	108	f3 a5	rep movs	not-run	-1	decode
+x86	109	aa	stos	not-run	-1	decode
+x86	110	f3 ab	rep stos	not-run	-1	decode
+x86	111	ac	lods	not-run	-1	decode
+x86	112	ad	lods	not-run	-1	decode
+x86	113	a6	cmps	not-run	-1	decode
+x86	114	f2 a6	repne cmps	not-run	-1	decode
+x86	115	ae	scas	not-run	-1	decode
+x86	116	f2 ae	repne scas	not-run	-1	decode
+x86	117	fc	cld	not-run	-1	decode
+x86	118	fd	std	not-run	-1	decode
+x86	119	93	xchg	not-run	-1	decode
+x86	120	93	xchg	not-run	-1	decode
+x86	121	91	xchg	not-run	-1	decode
+x86	122	0f c8	bswap	not-run	-1	decode
+x86	123	66 98	cbw	not-run	-1	decode
+x86	124	98	cwde	not-run	-1	decode
+x86	125	66 99	cwd	not-run	-1	decode
+x86	126	99	cdq	not-run	-1	decode
+x86	127	f8	clc	not-run	-1	decode
+x86	128	f9	stc	not-run	-1	decode
+x86	129	f5	cmc	not-run	-1	decode
+x86	130	9f	lahf	not-run	-1	decode
+x86	131	9e	sahf	not-run	-1	decode
+x86	132	66 9c	pushf	not-run	-1	decode
+x86	133	0f a2	cpuid	not-run	-1	decode
+x86	134	0f 31	rdtsc	not-run	-1	decode
+x86	135	cc	int	not-run	-1	decode
+x86	136	cd 21	int	not-run	-1	decode
+x86	137	66 8b c3	mov	not-run	-1	decode
+x86	138	66 03 c3	add	not-run	-1	decode
+x86	139	66 50	push	not-run	-1	decode
+x86	140	66 8b 67 02	mov	not-run	-1	decode
+x86	141	66 90	nop	not-run	-1	decode
+x86	142	eb 00	jmp	not-run	-1	decode
+x86	143	0f 1f 00	nop	not-run	-1	decode
+x86	144	f3 0f 1e fb	endbr32	not-run	-1	decode
+x86	145	db e3	fninit	not-run	-1	decode
+x86	146	0f 10 00	movups	not-run	-1	decode
+x86	147	0f 11 08	movups	not-run	-1	decode
+x86	148	0f c1 d8	xadd	not-run	-1	decode
+x86	149	0f c0 18	xadd	not-run	-1	decode
+x86	150	0f 28 c1	movaps	not-run	-1	unsupported
+x86	151	66 0f ef c0	pxor	not-run	-1	unsupported
+x86	152	d9 ee	fldz	not-run	-1	unsupported
+x86	153	cb	retf	not-run	-1	unsupported
+x86	154	e4 21	in	not-run	-1	unsupported
+x86	155	62 03	bound	not-run	-1	unsupported
+x86	156	06	push	not-run	-1	unsupported
+x86	157	67 e3 91	jcxz	not-run	-1	unsupported
+x86	158	ff 18	call	not-run	-1	decode
+x86	159	ff 68 04	jmp	not-run	-1	decode
+x64	0	48 8b c3	mov	not-run	-1	decode
+x64	1	48 b8 f0 de bc 9a 78 56 34 12	mov	not-run	-1	decode
+x64	2	48 83 c1 01	add	not-run	-1	decode
+x64	3	48 83 ec 20	sub	not-run	-1	decode
+x64	4	45 33 c9	xor	not-run	-1	decode
+x64	5	44 89 49 08	mov	not-run	-1	decode
+x64	6	45 88 2c 24	mov	not-run	-1	decode
+x64	7	48 83 f8 ff	cmp	not-run	-1	decode
+x64	8	40 84 c7	test	not-run	-1	decode
+x64	9	49 8b c7	mov	not-run	-1	decode
+x64	10	48 8d 05 00 00 00 00	lea	not-run	-1	decode
+x64	11	8b 05 34 12 00 00	mov	not-run	-1	decode
+x64	12	48 8d 04 cb	lea	not-run	-1	decode
+x64	13	4b 8d 44 88 20	lea	not-run	-1	decode
+x64	14	48 8b 04 6c	mov	not-run	-1	decode
+x64	15	41 0f b6 c0	movzx	not-run	-1	decode
+x64	16	48 0f bf 03	movsx	not-run	-1	decode
+x64	17	50	push	not-run	-1	decode
+x64	18	5b	pop	not-run	-1	decode
+x64	19	6a 08	push	not-run	-1	decode
+x64	20	41 54	push	not-run	-1	decode
+x64	21	48 89 4c 24 08	mov	not-run	-1	decode
+x64	22	48 ff 00	inc	not-run	-1	decode
+x64	23	48 ff c9	dec	not-run	-1	decode
+x64	24	48 a5	movs	not-run	-1	decode
+x64	25	f3 48 a5	rep movs	not-run	-1	decode
+x64	26	f3 48 ab	rep stos	not-run	-1	decode
+x64	27	48 ab	stos	not-run	-1	decode
+x64	28	48 d3 e0	shl	not-run	-1	decode
+x64	29	48 c1 f8 05	sar	not-run	-1	decode
+x64	30	48 d1 c0	rol	not-run	-1	decode
+x64	31	48 0f a4 d8 04	shld	not-run	-1	decode
+x64	32	ff d3	call	not-run	-1	decode
+x64	33	ff 10	call	not-run	-1	decode
+x64	34	ff e0	jmp	not-run	-1	decode
+x64	35	ff 25 00 00 00 00	jmp	not-run	-1	decode
+x64	36	74 09	je	not-run	-1	decode
+x64	37	75 07	jne	not-run	-1	decode
+x64	38	48 0f 42 c3	cmovb	not-run	-1	decode
+x64	39	0f 94 c0	sete	not-run	-1	decode
+x64	40	c3	ret	not-run	-1	decode
+x64	41	c2 08 00	ret	not-run	-1	decode
+x64	42	c9	leave	not-run	-1	decode
+x64	43	90	nop	not-run	-1	decode
+x64	44	66 90	nop	not-run	-1	decode
+x64	45	48 0f c8	bswap	not-run	-1	decode
+x64	46	48 98	cdqe	not-run	-1	decode
+x64	47	48 99	cqo	not-run	-1	decode
+x64	48	0f a2	cpuid	not-run	-1	decode
+x64	49	0f 31	rdtsc	not-run	-1	decode
+x64	50	0f 05	syscall	not-run	-1	decode
+x64	51	cc	int	not-run	-1	decode
+x64	52	f3 0f 1e fa	endbr64	not-run	-1	decode
+x64	53	64 8b 04 25 10 00 00 00	mov	not-run	-1	decode
+x64	54	65 48 8b 04 25 20 00 00 00	mov	not-run	-1	decode
+x64	55	48 8b 45 f8	mov	not-run	-1	decode
+x64	56	41 89 84 24 ff 00 00 00	mov	not-run	-1	decode
+x64	57	66 89 4c 98 ff	mov	not-run	-1	decode
+x64	58	0f 1f 00	nop	not-run	-1	decode
+x64	59	66 8b 43 02	mov	not-run	-1	decode
+x64	60	db e3	fninit	not-run	-1	decode
+x64	61	0f 28 c1	movaps	not-run	-1	unsupported
+x64	62	f3 48 0f b8 c3	popcnt	not-run	-1	unsupported
+x64	63	f3 48 0f bd c3	lzcnt	not-run	-1	unsupported
+x64	64	0f a0	push	not-run	-1	unsupported
+x64	65	0f a9	pop	not-run	-1	unsupported

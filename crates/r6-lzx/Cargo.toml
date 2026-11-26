@@ -1,0 +1,15 @@
+[package]
+name = "r6-lzx"
+description = "Ring6 自研 LZX 解码器（MS-CAB）：位流、Huffman 树与预树增量、verbatim/aligned/uncompressed 块"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_lzx"
+path = "src/lib.rs"
+
+[dev-dependencies]
+r6-hash.workspace = true

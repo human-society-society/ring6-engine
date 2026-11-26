@@ -1,0 +1,32 @@
+[package]
+name = "r6-archive"
+description = "Ring6 自研归档解码器（gzip / xz / bzip2 / 7z）：单流与多成员容器展开，带输出上限与解压炸弹防护"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_archive"
+path = "src/lib.rs"
+
+[dependencies]
+r6-hash.workspace = true
+r6-inflate.workspace = true
+# bzip2 解码内核：纯 Rust、Apache-2.0/MIT 双许可、forbid(unsafe_code)、社区验证。
+# 2026-11-20 自研两轮未通过 oracle（见 docs/P0-1-bzip2-尝试记录），按用户拍板引入。
+# 传递依赖 crc32fast/tinyvec 已在 Cargo.lock。许可证与 UNLICENSED 产品兼容（非 GPL）。
+bzip2-rs = "0.1.2"
+# LZMA/LZMA2 解码内核：纯 Rust、MIT、forbid(unsafe_code)、**零传递依赖**。
+# 用于 7z LZMA2 coder（43 件恶意样本 + bsdtar oracle）；许可与 UNLICENSED 兼容。
+lzma-rs = "0.3.0"
+# zstd 解码内核：MIT、纯 Rust。用于 ArkZstd 展开（165 件样本，libarchive+zstd.exe 双 oracle）。
+# 注：上游内部有 unsafe（环缓冲区），但我们 crate 的 forbid(unsafe_code) 只约束自身。
+ruzstd = "0.9.1"
+# WinZip AES-256（method 99）成员解密：MIT。aes-crypto feature 引入 aes/hmac/pbkdf2/sha1
+# （均不在原 Cargo.lock，按用户"都要完整做"拍板接受）。只做解密，不替我们判恶意。
+zip = { version = "9.8.0", default-features = false, features = ["aes-crypto", "deflate"] }
+
+[dev-dependencies]
+zip = { version = "9.8.0", default-features = false, features = ["aes-crypto", "deflate"] }

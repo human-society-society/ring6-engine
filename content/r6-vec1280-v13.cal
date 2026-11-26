@@ -1,0 +1,12 @@
+# 校准表：r6-vec1280-v13-cal（锚点继承 v10/v7，头部布局改为 r6-vec1280）
+#
+# 为什么继承锚点而不重算：锚点是「模型概率→引擎贡献」的分段映射，与特征维数无关；
+# 保持锚点使各版本的**贡献分**可比。数据驱动版本见 tools/make_cal_v12.py。
+#
+# 装载期硬约束（calibration.rs）：锚点严格递增、贡献单调不减、cap < BLOCK_MIN(500)。
+calibration	r6-vec1280-v13-cal	1	r6-vec1280
+anchor	20	30
+anchor	100	150
+anchor	400	300
+anchor	800	400
+cap	400

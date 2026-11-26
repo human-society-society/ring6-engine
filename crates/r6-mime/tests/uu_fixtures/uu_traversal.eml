@@ -1,0 +1,12 @@
+From: attacker@example.com
+To: victim@example.com
+Subject: uu payload
+Date: Mon, 21 Nov 2026 10:00:00 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+
+begin 644 ../evil.bin
+M6#5/(5 E0$%06S1<4%I8-30H4%XI-T-#*3=])$5)0T%2+5-404Y$05)$+4%.
+75$E625)54RU415-4+49)3$4A)$@K2"H 
+`
+end

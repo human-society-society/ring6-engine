@@ -1,0 +1,9 @@
+# L4 端到端夹具：对照夹具：入口仅 ret，不做任何解码；期望 dump 数为 0
+# 生成时间 2026-10-15
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（0 条）
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	1
+api_names	VirtualAlloc,VirtualProtect
+file_len	2496

@@ -1,0 +1,16 @@
+[package]
+name = "r6-pe"
+description = "Ring6 robust PE 解析器：对畸形/截断/恶意构造的镜像零 panic，并把异常输出为可打分的信号"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_pe"
+path = "src/lib.rs"
+
+[dependencies]
+r6-types.workspace = true
+r6-hash.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "r6-lnk"
+description = "Ring6 自研 Windows Shell Link（.lnk）解析：LinkInfo/StringData/ExtraData 与目标解析"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_lnk"
+path = "src/lib.rs"
+
+[dev-dependencies]
+r6-hash.workspace = true

@@ -1,0 +1,75 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/r6-types",
+    "crates/r6-hash",
+    "crates/r6-pe",
+    "crates/r6-filemagic",
+    "crates/r6-sig",
+    "crates/r6-engine",
+    "crates/r6-inflate",
+    "crates/r6-zipcrypto",
+    "crates/r6-script",
+    "crates/r6-ml",
+    "crates/r6-evidence",
+    "crates/r6-adapt",
+    "crates/r6-cfb",
+    "crates/r6-vba",
+    "crates/r6-lzx",
+    "crates/r6-archive",
+    "crates/r6-lnk",
+    "crates/r6-mime",
+    "crates/r6-emu",
+    "crates/r6-il",
+    "crates/r6-trace",
+    "crates/r6-eval",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+# 真实下限，不是愿望值：`File::try_lock` 要 1.89，`str::trim_ascii` 要 1.80。
+# 写 1.75 会让 clippy 的每一条 incompatible_msrv 变成长期噪音。
+rust-version = "1.89"
+# 自定义源码许可，见 LICENSE。不是 OSI 认可的开源许可 —— 仓库定位是 source-available。
+# `LicenseRef-` 是 SPDX 给"非标准许可"的合法写法，指向仓库根的 LICENSE 全文。
+license = "LicenseRef-Ring6-Source-1.0"
+license-file = "LICENSE"
+publish = false
+repository = "https://github.com/human-society-society/ring6-engine"
+
+[workspace.dependencies]
+r6-types = { path = "crates/r6-types" }
+r6-hash = { path = "crates/r6-hash" }
+r6-zipcrypto = { path = "crates/r6-zipcrypto" }
+r6-pe = { path = "crates/r6-pe" }
+r6-filemagic = { path = "crates/r6-filemagic" }
+r6-sig = { path = "crates/r6-sig" }
+r6-engine = { path = "crates/r6-engine" }
+r6-inflate = { path = "crates/r6-inflate" }
+r6-script = { path = "crates/r6-script" }
+r6-ml = { path = "crates/r6-ml" }
+r6-eval = { path = "crates/r6-eval" }
+r6-evidence = { path = "crates/r6-evidence" }
+r6-adapt = { path = "crates/r6-adapt" }
+r6-cfb = { path = "crates/r6-cfb" }
+r6-vba = { path = "crates/r6-vba" }
+r6-lzx = { path = "crates/r6-lzx" }
+r6-archive = { path = "crates/r6-archive" }
+r6-lnk = { path = "crates/r6-lnk" }
+r6-mime = { path = "crates/r6-mime" }
+r6-emu = { path = "crates/r6-emu" }
+r6-il = { path = "crates/r6-il" }
+r6-trace = { path = "crates/r6-trace" }
+
+# 这是一套**库**，不是产品exe：下游可能要 catch_unwind 兜住解析器的 panic，
+# 所以 release 档保留 unwind（产品版的 `panic="abort"` 是对抗手段，不该由库强加给调用方）。
+# strip 也留在 none —— 公开源码的价值之一是能调试自己的失败。
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = 3
+panic = "unwind"
+
+[profile.dev]
+panic = "unwind"

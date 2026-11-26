@@ -1,0 +1,26 @@
+# 统一换行：源码 LF，避免 Windows 工作区与 CI 互相抖动
+* text=auto
+
+*.rs   text eol=lf
+*.toml text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.sh   text eol=lf
+
+*.png  binary
+*.ico  binary
+*.sys  binary
+*.dll  binary
+*.exe  binary
+
+# 测试夹具按逐字节对账（manifest.tsv 里写死 bytes/sha256）。
+# 换行被归一一次，字节就变、对账就红 —— 整目录按二进制存，不许碰换行。
+crates/r6-emu/tests/fixtures/** binary
+crates/r6-mime/tests/tnef_fixtures/** binary
+crates/r6-mime/tests/uu_fixtures/** binary
+crates/r6-cfb/tests/fixtures/** binary
+crates/r6-lnk/tests/fixtures/** binary
+crates/r6-lzx/tests/fixtures/** binary
+crates/r6-filemagic/tests/fixtures/** binary
+crates/r6-archive/tests/bzip2_fixtures/** binary
+crates/r6-ml/tests/fixtures/** binary

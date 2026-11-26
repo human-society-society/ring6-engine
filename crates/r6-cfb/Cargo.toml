@@ -1,0 +1,15 @@
+[package]
+name = "r6-cfb"
+description = "Ring6 自研 CFB（Compound File Binary / OLE2 结构化存储）解析器：流枚举与读取，零 panic、链环检测、逐条记账"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_cfb"
+path = "src/lib.rs"
+
+[dev-dependencies]
+r6-hash.workspace = true

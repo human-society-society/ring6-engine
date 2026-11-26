@@ -1,0 +1,12 @@
+From: attacker@example.com
+To: victim@example.com
+Subject: uu cte
+Date: Mon, 21 Nov 2026 10:01:00 +0800
+MIME-Version: 1.0
+Content-Type: application/octet-stream; name="payload.bin"
+Content-Transfer-Encoding: x-uuencode
+Content-Disposition: attachment; filename="payload.bin"
+
+M6#5/(5 E0$%06S1<4%I8-30H4%XI-T-#*3=])$5)0T%2+5-404Y$05)$+4%.
+75$E625)54RU415-4+49)3$4A)$@K2"H 
+`

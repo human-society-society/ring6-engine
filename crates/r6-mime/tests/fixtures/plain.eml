@@ -1,0 +1,23 @@
+From: Alice <alice@example.invalid>
+To: Bob <bob@example.invalid>
+Subject: plain with attachment
+Date: Thu, 01 Jan 2026 00:00:00 +0000
+Message-ID: <fixture@ring6.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="R6-PLAIN-BOUNDARY"
+
+--R6-PLAIN-BOUNDARY
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+R6EML-BODY-PLAIN
+
+--R6-PLAIN-BOUNDARY
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="note.bin"
+MIME-Version: 1.0
+
+UjZFTUwtQVRUQUNILVBMQUlOCg==
+
+--R6-PLAIN-BOUNDARY--

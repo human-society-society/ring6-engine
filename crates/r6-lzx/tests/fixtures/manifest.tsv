@@ -1,0 +1,5 @@
+cab	member	usize	sha256
+lzx_text.cab	lzx_text.bin	32768	e737fe4b02a6341a166c51509d734a8e81d358565e9f7c890afda86cee886653
+lzx_rand.cab	lzx_rand.bin	16384	25a7cc09b83f90d77c6eba68c28c186088d8d48b719fcf642a937537f63f9540
+lzx_exe.cab	lzx_exe.bin	16384	561bd29e16d2dda39d20188a5ff0ec26ee9aab066c46396ab7593d468a2796d4
+lzx_uncomp.cab	lzx_uncomp.bin	98304	9afac32d267728106830729c32c40ca3e283e51e629ddf8e15e3427d2c6c46d5

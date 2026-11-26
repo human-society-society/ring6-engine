@@ -1,0 +1,6 @@
+dat	index	name	size	sha256	traversal
+one_eicar.dat	0	eicar.txt	68	275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f	0
+two_attach.dat	0	a.txt	35	a6c1d17535ba37db461cb5b9ece62926fb7c406ce2a0dface1497ec5139d205a	0
+two_attach.dat	1	b.bin	68	275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f	0
+traversal.dat	0	../evil.exe	68	275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f	1
+pe_header.dat	0	payload.exe	132	d9b3a34eed05ea7e18afe0f29dd8d9f132bf3f4570a528a2fcc9ea2f43106959	0

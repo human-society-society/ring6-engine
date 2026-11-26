@@ -1,0 +1,14 @@
+From: Alice <alice@example.invalid>
+To: Bob <bob@example.invalid>
+Subject: quoted printable body
+Date: Thu, 01 Jan 2026 00:00:00 +0000
+Message-ID: <fixture@ring6.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+R6EML-QP-BEGIN
+This line is deliberately long so that the encoder inserts a soft line break =
+somewhere inside it; the marker R6EML-QP-=
+MARKER must survive.
+Equals: =3D3D and hex: =3D52=3D36=3D45=3D4D=3D4C.

@@ -1,0 +1,13 @@
+eml	index	content_type	filename	size	sha256	traversal
+plain.eml	0	text/plain		18	00c6e8f01649e33599b62a422748de354996a8824e50491f02d5d36742b2513c	0
+plain.eml	1	application/octet-stream	note.bin	19	9a614a6b177c6676807cc1d01c8110c98eede944d3369df8ebb1e693401e406a	0
+mixed.eml	0	text/plain		18	d1cfd7deb3bc6e13b3beb4c43ecd49eeefb24a4cab6c147088b3cd1331cc8016	0
+mixed.eml	1	text/html		76	8f537adf589f259befe505815cb351f740920f75cc05e1c3fdc3767420de341e	0
+mixed.eml	2	application/octet-stream	payload.bin	19	1c8bd09146e77edcacf76e2d2070cbb976c892c114b47cdded54733210a5d0e8	0
+mixed.eml	3	application/zip	inner.zip	139	0832f60f9e5051e9b353b75d6d1a232b214254b99418e97652dd8c2e849c5629	0
+qp.eml	0	text/plain		195	b92b4e4c894d7cad9775594cafde5dd6d138a74f80a74ef96a760e15dad5c891	0
+nested.eml	0	text/plain		18	7090d9d2dcdb587d7936f5b748d1f9332610f9ddeef273eb9ef768f4c6b54419	0
+nested.eml	1	text/plain		18	0542086c3a585f48854db785505a119e02f570b76d97c279896fed8c2af7c5f8	0
+nested.eml	2	application/octet-stream	deep.bin	19	6113339388474fc4c352629ce10ddc329eefa46e7850d1d1c581d0b5f61c85bd	0
+traversal.eml	0	text/plain		22	21ee5bd57927a3a5aba029e2d74b3d76729deb70200038dee1f43ba600a4c580	0
+traversal.eml	1	application/octet-stream	..\..\evil.bin	23	2160b1647cd3c011cdae0cf275179a665f34a792036831abfdb0f0b92b32d453	1

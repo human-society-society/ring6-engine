@@ -1,0 +1,12 @@
+From: attacker@example.com
+To: victim@example.com
+Subject: uu payload
+Date: Mon, 21 Nov 2026 10:00:00 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+
+begin 644 notes.txt
+M5&AE('%U:6-K(&)R;W=N(&9O>"!J=6UP<R!O=F5R('1H92!L87IY(&1O9RX-
+I"E-E8V]N9"!L:6YE('=I=&@@*'!A<F5N<RD@86YD("1D;VQL87(N#0H 
+`
+end

@@ -1,0 +1,12 @@
+[package]
+name = "r6-evidence"
+description = "追加式哈希链账本与包含证明（R 响应环 / R' 恢复环 / C 固证共用的同一本账）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+r6-types.workspace = true
+r6-hash.workspace = true

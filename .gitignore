@@ -1,0 +1,25 @@
+/target
+Cargo.lock.bak
+*.pdb
+*.obj
+*.exp
+*.lib
+*.sys
+*.vcxproj.user
+__pycache__/
+*.pyc
+.env
+secrets/
+
+# 真实样本与语料一律不入库（也不入任何发行物）。
+# 需要复跑依赖样本的测试时，按测试文件头部说明用环境变量指路径。
+samples/
+corpus/
+.corpus/
+.all_malware_samples/
+unpacked_samples/
+
+# 归档解码器的对账夹具：明文取自真实样本语料，由使用者本地生成。
+# bzip2 的夹具是合成数据（empty/hello/mixed），随仓库分发，不在此列。
+crates/r6-archive/tests/*_fixtures/
+!crates/r6-archive/tests/bzip2_fixtures/

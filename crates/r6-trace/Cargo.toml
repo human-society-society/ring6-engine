@@ -1,0 +1,15 @@
+[package]
+name = "r6-trace"
+description = "行为轨迹契约（L5/L6 共用）：原子事件白名单、有界进程谱系、短链匹配"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_trace"
+path = "src/lib.rs"
+
+[dependencies]
+r6-types.workspace = true

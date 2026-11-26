@@ -1,0 +1,34 @@
+# L4 端到端夹具：IDIV signed division: quotient truncates toward zero, remainder takes the dividend's sign; expected values computed independently in CPython
+# 生成时间 2026-11-20
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（22 条）
+# 00000000: B8 F9 FF FF FF     mov         eax,0FFFFFFF9h
+# 00000005: 99                 cdq
+# 00000006: B9 02 00 00 00     mov         ecx,2
+# 0000000B: F7 F9              idiv        eax,ecx
+# 0000000D: 8B D8              mov         ebx,eax
+# 0000000F: 8B F2              mov         esi,edx
+# 00000011: B8 07 00 00 00     mov         eax,7
+# 00000016: 99                 cdq
+# 00000017: B9 FE FF FF FF     mov         ecx,0FFFFFFFEh
+# 0000001C: F7 F9              idiv        eax,ecx
+# 0000001E: 8B F8              mov         edi,eax
+# 00000020: 8B EA              mov         ebp,edx
+# 00000022: 6A 04              push        4
+# 00000024: 68 00 10 00 00     push        1000h
+# 00000029: 6A 10              push        10h
+# 0000002B: 6A 00              push        0
+# 0000002D: FF 15 00 21 40 00  call        dword ptr ds:[00402100h]
+# 00000033: 89 18              mov         dword ptr [eax],ebx
+# 00000035: 89 70 04           mov         dword ptr [eax+4],esi
+# 00000038: 89 78 08           mov         dword ptr [eax+8],edi
+# 0000003B: 89 68 0C           mov         dword ptr [eax+0Ch],ebp
+# 0000003E: C3                 ret
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	63
+api_names	VirtualAlloc,VirtualProtect
+plain_hex	fdfffffffffffffffdffffff01000000
+plain_sha256	6303e069fae30ca99bb48a152d48a6259498ce695a8578a2160c035aa0ccb07f
+quads	-3,-1,-3,1
+file_len	2496

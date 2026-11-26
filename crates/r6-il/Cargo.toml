@@ -1,0 +1,15 @@
+[package]
+name = "r6-il"
+description = "L5 托管代码静态摘要：CLI 元数据解析 → IL 调用图 → sink 归类。只出证据，不判分、不执行"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_il"
+path = "src/lib.rs"
+
+[dependencies]
+r6-pe.workspace = true

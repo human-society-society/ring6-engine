@@ -1,0 +1,28 @@
+# L4 端到端夹具：XGETBV must report XCR0=0x3 (x87+SSE, no AVX): MSVC __isa_available then takes the SSE path instead of claiming AVX and hitting VEX
+# 生成时间 2026-11-20
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（15 条）
+# 00000000: 33 C9              xor         ecx,ecx
+# 00000002: 0F 01 D0           xgetbv
+# 00000005: 83 E0 06           and         eax,6
+# 00000008: 83 F8 06           cmp         eax,6
+# 0000000B: 74 07              je          00000014
+# 0000000D: B9 11 11 00 00     mov         ecx,1111h
+# 00000012: EB 05              jmp         00000019
+# 00000014: B9 22 22 00 00     mov         ecx,2222h
+# 00000019: 6A 04              push        4
+# 0000001B: 68 00 10 00 00     push        1000h
+# 00000020: 6A 04              push        4
+# 00000022: 6A 00              push        0
+# 00000024: FF 15 00 21 40 00  call        dword ptr ds:[00402100h]
+# 0000002A: 89 08              mov         dword ptr [eax],ecx
+# 0000002C: C3                 ret
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	45
+api_names	VirtualAlloc,VirtualProtect
+plain_hex	11110000
+plain_sha256	bef7a913e4007ebdcac3c20bc545a8f4e659bf7196963596fa4f66b42d0bd10f
+result_u32	4369
+xcr0	3
+file_len	2496

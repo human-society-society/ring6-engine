@@ -1,0 +1,12 @@
+.Set Cabinet=on
+.Set Compress=on
+.Set CompressionType=LZX
+.Set CabinetNameTemplate=lzx.cab
+.Set DiskDirectoryTemplate=..
+.Set MaxDiskSize=0
+.Set ReserveFileSize=0
+"repeat.txt"
+"random.bin"
+"zeros.bin"
+"empty.dat"
+"sub\deep\payload.ini"

@@ -1,0 +1,11 @@
+# L4 端到端夹具：VB6 入口在运行库：必须归 not_emulable，不得归 API 缺口
+# 生成时间 2026-11-20
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（0 条）
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	15
+api_names	#100
+stop	not_emulable
+runtime	VB6/MSVBVM runtime
+file_len	2471

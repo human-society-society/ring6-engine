@@ -1,0 +1,45 @@
+From: Alice <alice@example.invalid>
+To: Bob <bob@example.invalid>
+Subject: outer with nested mail
+Date: Thu, 01 Jan 2026 00:00:00 +0000
+Message-ID: <fixture@ring6.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="R6-OUTER-BOUNDARY"
+
+--R6-OUTER-BOUNDARY
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+R6EML-OUTER-BODY
+
+--R6-OUTER-BOUNDARY
+Content-Type: message/rfc822
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+Content-Disposition: attachment
+
+From: Alice <alice@example.invalid>
+To: Bob <bob@example.invalid>
+Subject: inner message
+Date: Thu, 01 Jan 2026 00:00:00 +0000
+Message-ID: <fixture@ring6.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="R6-INNER-BOUNDARY"
+
+--R6-INNER-BOUNDARY
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+R6EML-INNER-BODY
+
+--R6-INNER-BOUNDARY
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="deep.bin"
+MIME-Version: 1.0
+
+UjZFTUwtSU5ORVItQVRUQUNICg==
+
+--R6-INNER-BOUNDARY--
+
+--R6-OUTER-BOUNDARY--

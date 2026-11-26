@@ -1,0 +1,24 @@
+# L4 端到端夹具：XADD write-back order per SDM: SRC gets the old DST, DST gets the sum; expected values computed independently in CPython
+# 生成时间 2026-11-20
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（12 条）
+# 00000000: 6A 04              push        4
+# 00000002: 68 00 10 00 00     push        1000h
+# 00000007: 6A 08              push        8
+# 00000009: 6A 00              push        0
+# 0000000B: FF 15 00 21 40 00  call        dword ptr ds:[00402100h]
+# 00000011: 8B F8              mov         edi,eax
+# 00000013: B8 05 00 00 00     mov         eax,5
+# 00000018: BB 07 00 00 00     mov         ebx,7
+# 0000001D: 0F C1 D8           xadd        eax,ebx
+# 00000020: 89 07              mov         dword ptr [edi],eax
+# 00000022: 89 5F 04           mov         dword ptr [edi+4],ebx
+# 00000025: C3                 ret
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	38
+api_names	VirtualAlloc,VirtualProtect
+plain_hex	0c00000005000000
+plain_sha256	48f7a9d7300307eaaf8d0cc873036248fca16360616b9c25c5417841f9f5bc77
+eax_ebx	12,5
+file_len	2496

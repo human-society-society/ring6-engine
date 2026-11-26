@@ -1,0 +1,15 @@
+[package]
+name = "r6-mime"
+description = "Ring6 自研 MIME/EML 解析：头部折叠、multipart、base64/QP、附件与嵌套邮件"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_mime"
+path = "src/lib.rs"
+
+[dev-dependencies]
+r6-hash.workspace = true

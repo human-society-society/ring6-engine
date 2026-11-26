@@ -1,0 +1,65 @@
+index	name	type	mutability	why
+0	elf.class32	binary	mutable	ELFCLASS32；32/64 位是工具链选择，不是意图
+1	elf.machine_class	ordinal	mutable	e_machine 归一成序号（x86=1/x86_64=2/arm=3/aarch64=4/mips=5/mipsel=6/sparc=7/其它=0）。**只许作为分层键，不许作为判据**：恶意侧 83% 非 x86_64，这一列单独学出来就是架构歧视
+2	elf.big_endian	binary	mutable	EI_DATA=MSB；同上，分布差不是恶意性
+3	elf.type_exec	binary	mutable	ET_EXEC（非 PIE 可执行）
+4	elf.type_dyn	binary	mutable	ET_DYN（PIE 可执行或共享库）
+5	elf.type_other	binary	mutable	既非 EXEC 也非 DYN（罕见形态；core/rel）
+6	size.log2_kb	scaled	immutable	log2(文件字节/1024)，压缩到 0..40 的桶。体积本身不可变
+7	elf.header_pad_bytes	scaled	mutable	e_ident 之后到 e_entry 之间的非常规填充字节数（正常编译器恒 0）
+8	elf.shdr_absent	binary	mutable	e_shoff=0 且 e_shnum=0：节头表被整表移除
+9	elf.shstr_absent	binary	mutable	e_shstrndx=0：无节名表（strip 后常见，合法）
+10	elf.shdr_beyond_eof	binary	mutable	节头表越出文件尾
+11	elf.shnum.bucket	scaled	mutable	节数桶（0/1-8/9-16/17-24/25-32/>32）
+12	elf.shdr_empty_name_ratio	ratio	mutable	节名全是空串的比例（整表被抹掉的对偶信号）
+13	elf.sh_flag_wx_count	scaled	mutable	同时带 SHF_WRITE 与 SHF_EXECINSTR 的节数
+14	elf.sh_flag_alloc_noexec_count	scaled	mutable	SHF_ALLOC 但不可执行的节数（数据节）
+15	elf.sh_code_sections	scaled	mutable	名字像代码段（.text/.code/.init…）的节数
+16	elf.sh_overlap_count	scaled	mutable	文件区间互相重叠的节数（正常链接器不产出）
+17	elf.sh_beyond_eof_count	scaled	mutable	内容越出文件尾的节数
+18	elf.sh_zero_size_code	scaled	mutable	代码段 size=0 的个数（壳的常见形态）
+19	elf.sh_max_entropy	scaled	immutable	各节熵的最大值×1000。载荷统计：改它要重写内容 ⇒ **不可变**
+20	elf.phdr_absent	binary	mutable	e_phoff=0 或 e_phnum=0
+21	elf.phdr_beyond_eof	binary	mutable	程序头表越出文件尾
+22	elf.phnum.bucket	scaled	mutable	程序头数桶
+23	elf.load_count	scaled	mutable	PT_LOAD 个数
+24	elf.load_single	binary	mutable	只有 1 个 PT_LOAD（壳/自解压常见形态，但静态 musl 也长这样）
+25	elf.load_overlap	binary	mutable	两个 PT_LOAD 文件区间重叠
+26	elf.load_wx	binary	mutable	任一 PT_LOAD 同时 W 且 X（正常链接器不产出）
+27	elf.exec_stack	binary	mutable	PT_GNU_STACK 带 PF_X
+28	elf.no_gnu_stack	binary	mutable	无 PT_GNU_STACK。**注意**：Debian x86_64 都有、IoT MIPS 样本没有 ⇒ 这条按 machine 分层会坍缩，登记为可变且不可单独计分（见 docs/非PE结构层 的否决记录）
+29	elf.bss_inflate	binary	mutable	PT_LOAD 的 memsz 远大于 filesz（>4x+4KiB）
+30	elf.interp_absent	binary	mutable	无 PT_INTERP（静态链接/壳，两可）
+31	elf.entry_zero	binary	mutable	e_entry=0
+32	elf.entry_in_exec	binary	mutable	入口落在可执行 PT_LOAD 内（正常）
+33	elf.entry_in_nonexec	binary	mutable	入口落在不可执行 PT_LOAD 内（异常）
+34	elf.entry_outside_load	binary	mutable	入口不在任何 PT_LOAD 内
+35	elf.entry_file_off.log2	scaled	mutable	入口对应的文件偏移 log2 桶（0 = 头部区域）
+36	elf.entry_section_idx	scaled	mutable	入口落在第几个节（0 起；-1 用 0 表示无）
+37	elf.load_align_min.log2	scaled	mutable	PT_LOAD 最小对齐的 log2（0 = 无对齐）
+38	elf.load_align_odd	binary	mutable	有 PT_LOAD 的 align 非 2 的幂且非 0
+39	elf.seg_perm_entropy	ratio	immutable	把各 PT_LOAD 的 (flags, filesz/总长) 当分布算的熵×1000。载荷布局统计 ⇒ 不可变
+40	elf.notes_sections	scaled	mutable	.note 类节数（构建 ID / 属性）
+41	elf.debug_sections	scaled	mutable	.debug 类节数（有=未 strip）
+42	elf.reloc_sections	scaled	mutable	.rela/.rel 节数
+43	elf.dynsym_absent	binary	mutable	无 .dynsym（静态或彻底 strip）
+44	payload.mz_like_header	binary	immutable	前 2 字节是 MZ 类已知签名（PE/DOS/其它已知容器头）。载荷事实，不可控
+45	payload.text_entropy	ratio	immutable	代码段熵×1000（正常 5.0-6.6；加壳>7.0）
+46	payload.text_printable_ratio	ratio	immutable	代码段可打印字节占比×1000
+47	payload.text_zero_ratio	ratio	immutable	代码段零字节占比×1000（对齐填充的合法形态）
+48	payload.text_distinct_bytes	scaled	immutable	代码段不同字节值个数（0-256）
+49	payload.data_entropy	ratio	immutable	数据段熵×1000
+50	payload.rodata_printable_ratio	ratio	immutable	只读数据段可打印占比×1000
+51	payload.string_run_max.log2	scaled	immutable	最长可打印游程的 log2 桶（20+ 才算长）
+52	payload.high_entropy_span_ratio	ratio	immutable	按 4KiB 块数统计：熵>7.5 的块占比×1000（整包/大段密文）
+53	payload.section_entropy_std	scaled	immutable	各节熵的标准差×1000（壳：一段极高其余极低）
+54	payload.overlay_ratio	ratio	mutable	节/段覆盖不到的尾部字节占比×1000。**可变**：追加 overlay 不动代码
+55	payload.code_density	ratio	immutable	代码段里「似指令」字节占比×1000（仅 x86 族可算；**其它架构置 0 并在 names 里注明**）
+56	consist.e_shoff_in_range	binary	immutable	节头表偏移在文件内（跨架构恒可判）
+57	consist.ph_sh_mismatch	binary	immutable	程序头与节头对同一区间给出不同长度（自洽性事实，改它破坏一致性）
+58	consist.text_in_load	binary	immutable	代码节落在某个 PT_LOAD 内（正常）
+59	consist.entry_matches_text	binary	immutable	入口落在代码节内
+60	consist.symbols_present	binary	mutable	存在 .symtab（未 strip 的副产品，可变）
+61	consist.strtab_size_ratio	ratio	mutable	字符串表占总字节的比×1000（可变：可整表删）
+62	consist.dynsym_count.bucket	scaled	mutable	动态符号数桶
+63	consist.version_sections	scaled	mutable	版本相关节数（.gnu.version*）

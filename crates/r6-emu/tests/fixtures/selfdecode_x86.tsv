@@ -1,0 +1,35 @@
+# L4 端到端夹具：期望值由 CPython 独立做一遍同一 XOR 运算得出（不是仿真器自己的输出）
+# 生成时间 2026-10-15
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（23 条）
+# 00000000: 6A 04              push        4
+# 00000002: 68 00 10 00 00     push        1000h
+# 00000007: 6A 09              push        9
+# 00000009: 6A 00              push        0
+# 0000000B: FF 15 00 21 40 00  call        dword ptr ds:[00402100h]
+# 00000011: 8B D8              mov         ebx,eax
+# 00000013: BE 00 20 40 00     mov         esi,402000h
+# 00000018: 8B FB              mov         edi,ebx
+# 0000001A: B9 09 00 00 00     mov         ecx,9
+# 0000001F: AC                 lods        byte ptr [esi]
+# 00000020: 34 5A              xor         al,5Ah
+# 00000022: AA                 stos        byte ptr es:[edi]
+# 00000023: 49                 dec         ecx
+# 00000024: 75 F9              jne         0000001F
+# 00000026: 83 EC 10           sub         esp,10h
+# 00000029: 8D 44 24 0C        lea         eax,[esp+0Ch]
+# 0000002D: 50                 push        eax
+# 0000002E: 6A 20              push        20h
+# 00000030: 6A 09              push        9
+# 00000032: 53                 push        ebx
+# 00000033: FF 15 04 21 40 00  call        dword ptr ds:[00402104h]
+# 00000039: 83 C4 10           add         esp,10h
+# 0000003C: FF E3              jmp         ebx
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	62
+api_names	VirtualAlloc,VirtualProtect
+plain_sha256	680a3d733887574e5874490e1aff00ff2d5d9fd594ff1a58f203cd8fa180ca51
+plain_hex	b800332211c3909090
+enc_hex	e25a69784b99cacaca
+file_len	2496

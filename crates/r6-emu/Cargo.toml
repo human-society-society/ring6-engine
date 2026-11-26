@@ -1,0 +1,13 @@
+[package]
+name = "r6-emu"
+description = "L4 脱壳与仿真（§7.7.4）：无进程创建的受控仿真。它不打分，它的价值是让 S2 看得见解壳后的代码"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+r6-types.workspace = true
+r6-hash.workspace = true
+r6-pe.workspace = true

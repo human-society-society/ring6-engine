@@ -1,0 +1,34 @@
+# L4 端到端夹具：边界运算的结果由 CPython 独立按同一串指令算出（期望是池里那 4 个字节）
+# 生成时间 2026-10-15
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（21 条）
+# 00000000: B8 05 00 00 00     mov         eax,5
+# 00000005: 83 E8 07           sub         eax,7
+# 00000008: 83 C0 FE           add         eax,0FFFFFFFEh
+# 0000000B: 40                 inc         eax
+# 0000000C: 48                 dec         eax
+# 0000000D: 0D 00 00 00 80     or          eax,80000000h
+# 00000012: D1 F8              sar         eax,1
+# 00000014: D1 E0              shl         eax,1
+# 00000016: D1 E8              shr         eax,1
+# 00000018: F7 D0              not         eax
+# 0000001A: F7 D8              neg         eax
+# 0000001C: 0F C8              bswap       eax
+# 0000001E: 83 F0 FF           xor         eax,0FFFFFFFFh
+# 00000021: 8B C8              mov         ecx,eax
+# 00000023: 6A 04              push        4
+# 00000025: 68 00 10 00 00     push        1000h
+# 0000002A: 6A 04              push        4
+# 0000002C: 6A 00              push        0
+# 0000002E: FF 15 00 21 40 00  call        dword ptr ds:[00402100h]
+# 00000034: 89 08              mov         dword ptr [eax],ecx
+# 00000036: C3                 ret
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	55
+api_names	VirtualAlloc,VirtualProtect
+plain_hex	80000000
+plain_sha256	50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9
+result_u32	128
+result_hex_le	80000000
+file_len	2496

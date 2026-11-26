@@ -1,0 +1,11 @@
+.Set Cabinet=on
+.Set Compress=off
+.Set CabinetNameTemplate=none.cab
+.Set DiskDirectoryTemplate=..
+.Set MaxDiskSize=0
+.Set ReserveFileSize=0
+"repeat.txt"
+"random.bin"
+"zeros.bin"
+"empty.dat"
+"sub\deep\payload.ini"

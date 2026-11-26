@@ -1,0 +1,21 @@
+From: attacker@example.com
+To: victim@example.com
+Subject: invoice
+Date: Mon, 21 Nov 2026 12:00:00 +0800
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BND"
+
+--BND
+Content-Type: text/plain
+
+please see attachment
+--BND
+Content-Type: application/ms-tnef; name="winmail.dat"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="winmail.dat"
+
+eJ8+IjQSAQaQAAAEAAAAAAABAAEAAQeQAAAEAAAA5AQAAOgAAgKQAAAQAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAhCABwAKAAAAZWljYXIudHh0AJIDAg+AAABEAAAAWDVPIVAlQEFQWzRcUFpYNTQoUF4p
+N0NDKTd9JEVJQ0FSLVNUQU5EQVJELUFOVElWSVJVUy1URVNULUZJTEUhJEgrSCoOEg==
+
+--BND--

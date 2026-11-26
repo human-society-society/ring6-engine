@@ -1,0 +1,23 @@
+[package]
+name = "r6-eval"
+description = "Ring6 评测层：真实语料采集与误报门禁、合成对抗语料与可控字段刷分防御验证"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_eval"
+path = "src/lib.rs"
+
+[dependencies]
+r6-types.workspace = true
+r6-hash.workspace = true
+r6-pe.workspace = true
+r6-filemagic.workspace = true
+r6-ml.workspace = true
+
+[dev-dependencies]
+r6-engine.workspace = true
+r6-sig.workspace = true

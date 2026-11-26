@@ -1,0 +1,15 @@
+[package]
+name = "r6-types"
+description = "Ring6 单一真源类型：判决、CARO 命名、检测对象、证据、内容版本"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_types"
+path = "src/lib.rs"
+
+[dependencies]
+r6-hash.workspace = true

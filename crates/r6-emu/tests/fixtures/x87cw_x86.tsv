@@ -1,0 +1,22 @@
+# L4 端到端夹具：x87 control word only: fldcw stores 027Fh, fnstcw must read the same value back (the pair has to be self-consistent, nothing else of x87 is modelled)
+# 生成时间 2026-11-20
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（10 条）
+# 00000000: 6A 04              push        4
+# 00000002: 68 00 10 00 00     push        1000h
+# 00000007: 6A 04              push        4
+# 00000009: 6A 00              push        0
+# 0000000B: FF 15 00 21 40 00  call        dword ptr ds:[00402100h]
+# 00000011: 8B F8              mov         edi,eax
+# 00000013: 66 C7 07 7F 02     mov         word ptr [edi],27Fh
+# 00000018: D9 2F              fldcw       word ptr [edi]
+# 0000001A: D9 7F 02           fnstcw      word ptr [edi+2]
+# 0000001D: C3                 ret
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	30
+api_names	VirtualAlloc,VirtualProtect
+plain_hex	7f027f02
+plain_sha256	964f9e1e0253804e41cc2012a9cc39b850e4caf3fb00b66176baabca3c9e3345
+cw	027F
+file_len	2496

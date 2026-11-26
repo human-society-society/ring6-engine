@@ -1,0 +1,16 @@
+[package]
+name = "r6-sig"
+description = "Ring6 特征码底座：S1 精确哈希、S2 字面串（Aho-Corasick）、S7 白名单"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_sig"
+path = "src/lib.rs"
+
+[dependencies]
+r6-types.workspace = true
+r6-hash.workspace = true

@@ -1,0 +1,37 @@
+# L4 端到端夹具：期望池内容由 CPython 按 Intel SDM 卷二 MOVS/STOS 的伪码独立铺一遍（rep movsb 两指针同向递增；std 后 rep stosd 每写一个 dword 递减 4；cld 复位）
+# 生成时间 2026-10-15
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（24 条）
+# 00000000: 6A 04              push        4
+# 00000002: 68 00 10 00 00     push        1000h
+# 00000007: 6A 48              push        48h
+# 00000009: 6A 00              push        0
+# 0000000B: FF 15 00 21 40 00  call        dword ptr ds:[00402100h]
+# 00000011: 8B D8              mov         ebx,eax
+# 00000013: BE 00 20 40 00     mov         esi,402000h
+# 00000018: 8B FB              mov         edi,ebx
+# 0000001A: B9 40 00 00 00     mov         ecx,40h
+# 0000001F: F3 A4              rep movs    byte ptr es:[edi],byte ptr [esi]
+# 00000021: FD                 std
+# 00000022: B8 CC CC CC CC     mov         eax,0CCCCCCCCh
+# 00000027: B9 04 00 00 00     mov         ecx,4
+# 0000002C: F3 AB              rep stos    dword ptr es:[edi]
+# 0000002E: FC                 cld
+# 0000002F: 83 EC 10           sub         esp,10h
+# 00000032: 8D 44 24 0C        lea         eax,[esp+0Ch]
+# 00000036: 50                 push        eax
+# 00000037: 6A 20              push        20h
+# 00000039: 6A 48              push        48h
+# 0000003B: 53                 push        ebx
+# 0000003C: FF 15 04 21 40 00  call        dword ptr ds:[00402104h]
+# 00000042: 83 C4 10           add         esp,10h
+# 00000045: FF E3              jmp         ebx
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	71
+api_names	VirtualAlloc,VirtualProtect
+plain_sha256	8ff00dc70b457d166a788bae3ae963de769ae9c17987ae66dadc60eb0fdf1b37
+plain_hex	b800332211c3909090424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a6168cccccccccccccccccccccccccccccccc00000000
+src_hex	b800332211c3909090424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bc
+pool_len	72
+file_len	2496

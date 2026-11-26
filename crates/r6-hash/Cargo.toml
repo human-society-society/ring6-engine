@@ -1,0 +1,12 @@
+[package]
+name = "r6-hash"
+description = "Ring6 摘要层：SHA-256 / SHA-1（零依赖，纯 Rust）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_hash"
+path = "src/lib.rs"

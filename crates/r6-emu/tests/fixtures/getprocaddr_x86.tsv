@@ -1,0 +1,11 @@
+# L4 端到端夹具：32 位 GetProcAddress 的名称指针必须按 C 字符串读，不得误判成序号；压栈朝低地址长，所以 'o\0' 要先压、'hell' 后压，拼出 hello\0
+# 生成时间 2026-11-20
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（0 条）
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	25
+api_names	GetProcAddress
+resolve_name	hello
+why	dynamic-resolve-unknown
+file_len	2481

@@ -1,0 +1,5 @@
+eml	index	name	size	sha256	traversal
+uu_standard.eml	0	payload.bin	68	275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f	0
+uu_text.eml	0	notes.txt	86	96abd354efff6d557e9922d92a79a79d4e527af1f97869a5a3cd5e85c56bdc9a	0
+uu_cte.eml	0	payload.bin	68	275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f	0
+uu_traversal.eml	0	../evil.bin	68	275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f	1

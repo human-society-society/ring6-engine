@@ -1,0 +1,15 @@
+[package]
+name = "r6-filemagic"
+description = "Ring6 L0：文件类型识别与容器展开（不依赖任何第三方库）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_filemagic"
+path = "src/lib.rs"
+
+[dependencies]
+r6-hash.workspace = true

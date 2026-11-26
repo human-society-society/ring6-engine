@@ -1,0 +1,35 @@
+# L4 端到端夹具：BT/BTS/BTR/BTC 的 CF 与结果由 CPython 按 Intel SDM 独立算：寄存器形式偏移按 32 取模；内存形式不取模（偏移 65 -> 前进 2 个 dword、余 1 位）
+# 生成时间 2026-11-20
+# 壳字节由微软 MASM 编码，dumpbin 反汇编如下（22 条）
+# 00000000: BA 01 00 00 80     mov         edx,80000001h
+# 00000005: B9 21 00 00 00     mov         ecx,21h
+# 0000000A: 0F A3 CA           bt          edx,ecx
+# 0000000D: B9 00 00 00 00     mov         ecx,0
+# 00000012: 0F AB CA           bts         edx,ecx
+# 00000015: B9 1F 00 00 00     mov         ecx,1Fh
+# 0000001A: 0F B3 CA           btr         edx,ecx
+# 0000001D: B9 1E 00 00 00     mov         ecx,1Eh
+# 00000022: 0F BB CA           btc         edx,ecx
+# 00000025: B8 00 20 40 00     mov         eax,402000h
+# 0000002A: B9 41 00 00 00     mov         ecx,41h
+# 0000002F: C7 40 08 02 00 00  mov         dword ptr [eax+8],2
+# 00000036: 0F A3 08           bt          dword ptr [eax],ecx
+# 00000039: 0F BB 08           btc         dword ptr [eax],ecx
+# 0000003C: 8B CA              mov         ecx,edx
+# 0000003E: 6A 04              push        4
+# 00000040: 68 00 10 00 00     push        1000h
+# 00000045: 6A 04              push        4
+# 00000047: 6A 00              push        0
+# 00000049: FF 15 00 21 40 00  call        dword ptr ds:[00402100h]
+# 0000004F: 89 08              mov         dword ptr [eax],ecx
+# 00000051: C3                 ret
+entry_rva	1000
+text_rva	1000
+iat_va	402100
+code_len	82
+api_names	VirtualAlloc,VirtualProtect
+plain_hex	01000040
+plain_sha256	ddfc1ad0b8cc1ba710426b71f4fd25054fcd9ddd5b4005c72d88a4d9605261fb
+result_u32	1073741825
+result_hex_le	01000040
+file_len	2496

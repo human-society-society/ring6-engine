@@ -1,0 +1,9 @@
+# 良性白名单 2026-11-17：全盘扫描发现的合法工具链误报（模型高置信误判），可回滚
+# 每条：sha256  benign  名称  版本
+18090e61f7d02aa0f40c1a3661310ef59ec1260317fdb5e50287e418c32c30c6	benign	Not-a-virus:Win32/AcceptedClean	0
+5072285d705b72dd4d70b5deea83168f4fe38735e341938170e74b9c6ddb5f3b	benign	Not-a-virus:Win32/AcceptedClean	0
+6645e7171077bb38b1a8b05e510f546d6662e6b4a006c4f7f4b4bf1021f1c7bf	benign	Not-a-virus:Win32/AcceptedClean	0
+05db1972ed435228369f07c7f69f840a23414b734519f74774e67d131329b1c1	benign	Not-a-virus:Win32/AcceptedClean	0
+5e275e522f55261f7b540ae56c2e44ad6396e0a90a30a8cca0dc4db1e7913fea	benign	Not-a-virus:Win32/AcceptedClean	0
+0da42b15d651633fbb4a64bd787a8309c06025e9fee0e00a01e4b842a14b1d84	benign	Not-a-virus:Win32/AcceptedClean	0
+189fa16d52dc22a138e84c3a1d909daca02c5c62e26dd97c635a656864ed07b2	benign	Not-a-virus:Win32/AcceptedClean	0

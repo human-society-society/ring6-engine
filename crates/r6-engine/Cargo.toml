@@ -1,0 +1,31 @@
+[package]
+name = "r6-engine"
+description = "Ring6 本地轨编排与判决融合：L0 路由、S1/S2/S7 裁决、PE 启发、容器两跳展开、V0–V4 融合"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "r6_engine"
+path = "src/lib.rs"
+
+[dependencies]
+r6-types.workspace = true
+r6-hash.workspace = true
+r6-pe.workspace = true
+r6-filemagic.workspace = true
+r6-sig.workspace = true
+r6-inflate.workspace = true
+r6-zipcrypto.workspace = true
+r6-cfb.workspace = true
+r6-vba.workspace = true
+r6-lzx.workspace = true
+r6-archive.workspace = true
+r6-lnk.workspace = true
+r6-mime.workspace = true
+r6-script.workspace = true
+r6-ml.workspace = true
+r6-emu.workspace = true
+r6-il.workspace = true

@@ -1,0 +1,26 @@
+# 工具链指纹列：跨 gcc/MSVC 恒定不同的列（实测口径）
+# 实测工具：tools/dyn_epsilon.py，样本 = tools/make_label_preserving.py 的
+# 180 件 label_preserving（20 程序 × 9 配置：gcc 6 + MSVC 3），每件带 oracle。
+# 判据：同工具链内各配置取值恒定，且 gcc 与 MSVC 的取值恒定不同 ⇒ 纯工具链信号。
+# 这份清单是**布局资产**：中立列子集布局 r6-vecdyn-nt 由它派生。
+# 列数：20
+emu.stop.decode
+emu.stop.api
+emu.stop.needs_dynamic_review
+emu.trig.api_call
+emu.trig.anti_analysis
+emu.anti.cpuid_vendor
+emu.anti.timing_probe
+emu.anti.sysinfo_api
+emu.anti.global_state_probe
+emu.api.total_calls
+emu.api.distinct_count
+emu.api.bits00
+emu.api.bits08
+emu.dump.count
+emu.dump.total_bytes
+emu.flag.unpacked
+emu.scale.steps
+emu.scale.instructions_decoded
+emu.scale.pools
+mask.emu_unpacked
