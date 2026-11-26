@@ -19,8 +19,14 @@ pub const VEC3_TSV: &str = include_str!("../layouts/r6-vec3.tsv");
 /// 与 [`VEC3_TSV`] 同源的纯名字清单（一行一个），用于逐行比对。
 pub const VEC3_NAMES: &str = include_str!("../layouts/r6-vec3.names.txt");
 
-/// `r6-vec1220`：独立抽取器的 1220 维布局。
-/// 由离线生成器从同一份规格表产出 `.tsv` 与 `.names.txt`，两份资产同源、不可能各自漂移。
+/// `r6-vec1220`：1220 维布局，列定义沿用了 **SevenEngine** 的口径（见 README 致谢）。
+///
+/// 我们做的不是"重新设计一套 1220 维"，而是把他的实现逐行核实、规范化成
+/// `.tsv` + `.names.txt` 两份同源资产：同一份规格表产出名字表与抽取函数，
+/// 因此列名与列序不可能各自漂移。
+///
+/// 为什么强调"不许漂"：这份布局被模型权重绑定过。改一列的顺序，
+/// 名字表、抽取器与模型就会静默错配 —— 不报错，只是分数整体偏掉。
 pub const VEC1220_TSV: &str = include_str!("../layouts/r6-vec1220.tsv");
 pub const VEC1220_NAMES: &str = include_str!("../layouts/r6-vec1220.names.txt");
 
