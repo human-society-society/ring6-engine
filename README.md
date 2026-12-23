@@ -142,6 +142,81 @@ R6_SAMPLE_CRYPTO_RANSOM=/path/to/sample.exe cargo test -p r6-engine --test crypt
 
 这份东西是他先做出来的。没有它，这个引擎的 ML 层不会是现在的形状。
 
+## 第三方组件
+
+本仓库**不含任何第三方源码副本**，也不在此转载各组件的许可证全文。构建时依
+`Cargo.lock` 记录的 61 个 crates.io 依赖各自原有的许可证获取（见 [`LICENSE`](LICENSE)
+第 4 条）；下表只声明每个组件在其锁定版本上适用的许可证。
+
+SPDX 表达式逐一取自各 crate **已发布 manifest 的 `license` 字段**：54 个读自本地已解包的
+registry 源码，7 个（`js-sys`、`nix`、`r-efi` 与 4 个 `wasm-bindgen*`）取自 crates.io API
+对锁定版本的记录。核实日期 2026-12-24。
+
+> 许可证随版本可变，近年不乏中途改证的 crate，所以这里按 `Cargo.lock` 的锁定版本记录，
+> 不写成“某 crate 就是 MIT”。`A OR B` 型表达式由使用者择一遵守；同一双重许可在各
+> manifest 中有 `MIT OR Apache-2.0`、`Apache-2.0 OR MIT`、`MIT/Apache-2.0` 三种写法，
+> 实质相同，此处按原文保留。
+
+**MIT OR Apache-2.0** —— 38 个
+
+`aes 0.9.4`、`bitflags 2.13.2`、`block-buffer 0.12.1`、`bumpalo 3.20.3`、`cfg-if 1.0.5`、
+`cipher 0.5.2`、`cpubits 0.1.1`、`cpufeatures 0.3.1`、`crc 3.4.0`、`crc-catalog 2.5.0`、
+`crc32fast 1.5.3`、`crypto-common 0.2.2`、`digest 0.11.3`、`flate2 1.1.10`、
+`getrandom 0.4.3`、`hashbrown 0.17.1`、`hmac 0.13.0`、`hybrid-array 0.4.15`、`inout 0.2.6`、
+`js-sys 0.3.106`、`libc 0.2.191`、`log 0.4.34`、`once_cell 1.21.4`、`pbkdf2 0.13.0`、
+`proc-macro2 1.0.107`、`quote 1.0.47`、`rustversion 1.0.23`、`sha1 0.11.0`、`syn 2.0.119`、
+`syn 3.0.9`、`typed-path 0.13.0`、`typenum 1.20.1`、`wasm-bindgen 0.2.129`、
+`wasm-bindgen-macro 0.2.129`、`wasm-bindgen-macro-support 0.2.129`、
+`wasm-bindgen-shared 0.2.129`、`windows-link 0.2.1`、`windows-sys 0.61.2`
+
+**Apache-2.0 OR MIT** —— 7 个
+
+`cmov 0.5.4`、`const-oid 0.10.3`、`ctutils 0.4.8`、`equivalent 1.0.3`、`indexmap 2.14.2`、
+`zeroize 1.9.2`、`zeroize_derive 1.5.0`
+
+**MIT** —— 7 个
+
+`cfg_aliases 0.2.2`、`lzma-rs 0.3.0`、`nix 0.31.3`、`ruzstd 0.9.1`、`simd-adler32 0.3.10`、
+`twox-hash 2.1.5`、`zip 9.8.0`
+
+**Unlicense OR MIT** —— 2 个
+
+`byteorder 1.5.0`、`memchr 2.8.3`
+
+**(MIT OR Apache-2.0) AND Unicode-3.0** —— 1 个
+
+`unicode-ident 1.0.27`
+
+**Apache-2.0** —— 1 个
+
+`zopfli 0.8.4`
+
+**CC0-1.0 OR MIT-0 OR Apache-2.0** —— 1 个
+
+`constant_time_eq 0.6.1`
+
+**MIT OR Apache-2.0 OR LGPL-2.1-or-later** —— 1 个
+
+`r-efi 6.0.0`
+
+**MIT/Apache-2.0** —— 1 个
+
+`bzip2-rs 0.1.2`
+
+**Zlib** —— 1 个
+
+`zlib-rs 0.6.8`
+
+**Zlib OR Apache-2.0 OR MIT** —— 1 个
+
+`tinyvec 1.13.3`
+
+**发行二进制时的额外义务**：本清单不是许可文本的转载。MIT 类要求随分发物保留版权声明
+与许可证文本，Apache-2.0 还要求附带 `NOTICE`；官方 Windows 安装包与 Release 附件内仍需
+带真实的许可证全文，见 [`EULA.md`](EULA.md) 第 8 条。
+
+**本表覆盖不到的一项**：`## 致谢` 所述的 SevenEngine 特征布局与初版模型设计不属于构建
+依赖，不经 `Cargo.lock` 引入，故不在上表内；其使用口径以该节说明为准。
 ## 关于注释里的 `§` 编号
 
 源码注释里大量出现 `§7.10`、`§8.1z` 这类编号。它们是设计文档的章节锚点：
