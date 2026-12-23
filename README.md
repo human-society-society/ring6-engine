@@ -153,6 +153,4 @@ R6_SAMPLE_CRYPTO_RANSOM=/path/to/sample.exe cargo test -p r6-engine --test crypt
 
 ## 相关
 
-- 产品站点：<https://1973911.xyz/ring6/>
-- 最终用户许可协议（针对二进制发行物）：<https://1973911.xyz/ring6/license/>
 - 设计文档：[`docs/DESIGN.md`](docs/DESIGN.md)
