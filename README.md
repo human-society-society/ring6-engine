@@ -8,7 +8,7 @@
 
 > **许可先读**：本仓库是**源码可见（source-available）**，不是 OSI 开源。
 > 可以读、可以克隆、可以编译、可以学、可以提 PR；不可以商用、不可以再分发修改版。
-> 全文见 [`LICENSE`](LICENSE)。
+> 全文见 [`LICENSE`](LICENSE)；产品安装包与二进制发行物另见 [`EULA.md`](EULA.md)。
 
 ---
 
@@ -154,3 +154,4 @@ R6_SAMPLE_CRYPTO_RANSOM=/path/to/sample.exe cargo test -p r6-engine --test crypt
 ## 相关
 
 - 设计文档：[`docs/DESIGN.md`](docs/DESIGN.md)
+- 最终用户许可协议（二进制发行物）：[`EULA.md`](EULA.md)
